@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Setting;
-use App\Models\HeroImage; // Import model baru
+use App\Models\HeroImage;
 use Illuminate\Support\Facades\Storage;
 
 class SettingController extends Controller
@@ -19,7 +19,10 @@ class SettingController extends Controller
     public function update(Request $request)
     {
         $setting = Setting::findOrFail(1);
-        $data = $request->except('hero_images'); // Jangan masukkan array file ke update setting langsung
+        
+        // KUNCI PERBAIKAN: Kita membuang 'logo', 'hero_image', dan 'hero_images' dari data 
+        // agar tidak dimasukkan secara paksa ke dalam tabel settings.
+        $data = $request->except(['logo', 'hero_image', 'hero_images']); 
 
         // 1. Simpan Logo (Single File)
         if ($request->hasFile('logo')) {
@@ -29,23 +32,31 @@ class SettingController extends Controller
             $data['logo'] = $request->file('logo')->store('settings', 'public');
         }
 
-        // 2. Simpan BANYAK Gambar Hero (Multiple Files)
+        // 2. Simpan BANYAK Gambar Hero (Jika form menggunakan name="hero_images[]")
         if ($request->hasFile('hero_images')) {
             foreach ($request->file('hero_images') as $image) {
-                // Upload file
                 $path = $image->store('hero_images', 'public');
-                // Simpan ke database tabel baru
                 $setting->heroImages()->create([
                     'image_path' => $path
                 ]);
             }
         }
 
+        // 3. Cadangan: Jika form Anda menggunakan name="hero_image" (tanpa 's' / satu gambar)
+        if ($request->hasFile('hero_image')) {
+            $path = $request->file('hero_image')->store('hero_images', 'public');
+            $setting->heroImages()->create([
+                'image_path' => $path
+            ]);
+        }
+
+        // Update teks/data lainnya ke tabel settings
         $setting->update($data);
+        
         return redirect()->back()->with('success', 'Pengaturan & Gambar Berhasil Diperbarui!');
     }
 
-    // Fungsi Baru: Menghapus satu gambar hero spesifik
+    // Fungsi Menghapus satu gambar hero spesifik
     public function destroyHeroImage($id)
     {
         $heroImage = HeroImage::findOrFail($id);

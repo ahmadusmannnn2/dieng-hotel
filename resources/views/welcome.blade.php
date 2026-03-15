@@ -91,7 +91,7 @@
                      x-data="{ 
                         active: 0, 
                         images: [
-                            @if($global_setting->heroImages->count() > 0)
+                            @if(isset($global_setting) && $global_setting->heroImages && $global_setting->heroImages->count() > 0)
                                 @foreach($global_setting->heroImages as $img) '{{ asset('storage/' . $img->image_path) }}', @endforeach
                             @else
                                 'https://images.unsplash.com/photo-1582719478250-c89404bb8a0e?q=80&w=1000&auto=format&fit=crop',
@@ -188,7 +188,7 @@
             @if(request()->has('capacity') && request('capacity') != '')
                 <div class="text-center mb-10 fade-in-up">
                     <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-bold text-sm border border-blue-200">Hasil Filter: Kapasitas {{ request('capacity') }} Orang</span>
-                    <br><a href="/" class="text-sm font-bold text-red-500 hover:text-red-700 mt-3 inline-block transition">Hapus Pencarian &times;</a>
+                    <br><a href="/" class="text-sm font-bold text-red-500 hover:text-red-700 mt-3 inline-block transition">Hapus Pencarian ×</a>
                 </div>
                 
                 @php $adaKamar = false; @endphp
@@ -243,7 +243,7 @@
                             <p class="text-gray-500 font-medium text-sm mb-4">Maks {{ $room->capacity }} Orang</p>
                             <div class="flex justify-between items-center pt-4 border-t border-gray-300/50">
                                 <span class="text-gray-900 font-extrabold text-xl tracking-tight">Rp {{ number_format($room->price, 0, ',', '.') }}</span>
-                                <div class="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center transition-transform transform group-hover:translate-x-2">&rarr;</div>
+                                <div class="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center transition-transform transform group-hover:translate-x-2">→</div>
                             </div>
                         </div>
                     </div>
@@ -289,24 +289,9 @@
                 <div>
                     <h4 class="font-bold text-lg mb-6 text-gray-900 drop-shadow-sm">Navigasi Cepat</h4>
                     <ul class="space-y-4 text-sm font-bold text-gray-600">
-                        <li>
-                            <a href="#beranda" class="hover:text-blue-600 transition-colors flex items-center gap-2 group">
-                                <svg class="w-4 h-4 shrink-0 text-blue-500 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg> 
-                                <span>Beranda</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#profil" class="hover:text-blue-600 transition-colors flex items-center gap-2 group">
-                                <svg class="w-4 h-4 shrink-0 text-blue-500 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg> 
-                                <span>Tentang Kami</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/kategori" class="hover:text-blue-600 transition-colors flex items-center gap-2 group">
-                                <svg class="w-4 h-4 shrink-0 text-blue-500 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg> 
-                                <span>Daftar Kategori</span>
-                            </a>
-                        </li>
+                        <li><a href="#beranda" class="hover:text-blue-600 transition-colors flex items-center gap-2 group"><svg class="w-4 h-4 shrink-0 text-blue-500 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg> <span>Beranda</span></a></li>
+                        <li><a href="#profil" class="hover:text-blue-600 transition-colors flex items-center gap-2 group"><svg class="w-4 h-4 shrink-0 text-blue-500 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg> <span>Tentang Kami</span></a></li>
+                        <li><a href="/kategori" class="hover:text-blue-600 transition-colors flex items-center gap-2 group"><svg class="w-4 h-4 shrink-0 text-blue-500 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg> <span>Daftar Kategori</span></a></li>
                     </ul>
                 </div>
 
@@ -336,9 +321,11 @@
             </div>
             
             <div class="text-center text-gray-500 text-xs font-bold tracking-widest uppercase">
-                &copy; {{ date('Y') }} {{ $global_setting->hotel_name ?? 'Dieng Hotel' }}. Dirancang dengan presisi.
+                © {{ date('Y') }} {{ $global_setting->hotel_name ?? 'Dieng Hotel' }}. Dirancang dengan presisi.
             </div>
         </div>
     </footer>
+    
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 </body>
 </html>
