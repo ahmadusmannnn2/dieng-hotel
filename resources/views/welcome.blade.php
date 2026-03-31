@@ -24,6 +24,8 @@
         .fade-in-up { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
         .text-gradient { background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="antialiased selection:bg-blue-200 selection:text-blue-900">
@@ -105,11 +107,8 @@
                      @mouseleave="timer = setInterval(() => { active = (active + 1) % images.length }, 4000)">
                     
                     <div class="relative w-full h-[500px] xl:h-[600px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white/60 bg-gray-100">
-                        
                         <template x-for="(img, index) in images" :key="index">
-                            <img :src="img" 
-                                 alt="Visual Penginapan" 
-                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] hover:scale-105"
+                            <img :src="img" alt="Visual Penginapan" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] hover:scale-105"
                                  x-show="active === index"
                                  x-transition:enter="transition ease-in-out duration-1000"
                                  x-transition:enter-start="opacity-0 scale-105"
@@ -257,6 +256,102 @@
                     </a>
                 </div>
             @endif
+        </div>
+    </section>
+
+    @if(isset($destinations) && count($destinations) > 0)
+    <section class="py-20 relative z-20">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-4xl font-extrabold tracking-tight text-gray-900 mb-4">Jelajahi Pesona Dieng.</h2>
+                <p class="text-gray-600 font-medium text-lg">Akses mudah ke berbagai destinasi wisata ikonik.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 fade-in-up">
+                @foreach($destinations as $dest)
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                    <div class="relative w-full h-56 bg-gray-100">
+                        <img src="{{ asset('storage/'.$dest->image_path) }}" class="w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 bg-white text-gray-900 text-xs font-extrabold px-3 py-1.5 rounded-full shadow-sm">
+                            ⏱️ {{ $dest->distance }}
+                        </div>
+                    </div>
+                    
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-extrabold text-xl text-gray-900 mb-2 truncate" title="{{ $dest->name }}">{{ $dest->name }}</h3>
+                        <p class="text-sm text-gray-500 line-clamp-3 font-medium">{{ !empty($dest->description) ? $dest->description : 'Daya tarik wisata ikonik yang wajib dikunjungi saat Anda berlibur ke Dieng, menawarkan pemandangan memukau.' }}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
+
+    @if(isset($galleries) && count($galleries) > 0)
+    <section class="py-20 relative z-20">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900">Galeri Momen.</h2>
+                <p class="text-gray-600 mt-3 font-medium text-lg">Kepingan kenangan indah di {{ $global_setting->hotel_name ?? 'Dieng Hotel' }}</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 fade-in-up">
+                @foreach($galleries as $gal)
+                <div class="rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all group border-[4px] border-white/50 bg-gray-100 relative" style="padding-bottom: 100%;">
+                    <img src="{{ asset('storage/'.$gal->image_path) }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
+
+    <section class="py-24 relative z-20 mt-10">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl font-extrabold tracking-tight text-gray-900 drop-shadow-sm">Apa Kata Mereka?</h2>
+                <p class="text-gray-600 mt-3 font-medium text-lg">Ulasan jujur dari tamu yang telah menginap bersama kami.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fade-in-up">
+                
+                <div class="glass-card p-8 rounded-[2.5rem] relative hover:-translate-y-2 transition-transform duration-300 bg-white/40 shadow-sm">
+                    <div class="text-yellow-400 text-xl mb-6 tracking-widest">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-700 italic font-medium leading-relaxed mb-8">"Pengalaman menginap yang sangat luar biasa! Pemandangan dari kamar langsung menghadap kebun dan kabut pagi. Sangat direkomendasikan untuk healing."</p>
+                    <div class="flex items-center gap-4 border-t border-gray-200/50 pt-6">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ahmad Susanto" class="w-14 h-14 rounded-full object-cover shadow-md border-2 border-white">
+                        <div>
+                            <p class="font-extrabold text-gray-900 text-lg">Ahmad Susanto</p>
+                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-0.5">Tamu Keluarga</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8 rounded-[2.5rem] relative hover:-translate-y-2 transition-transform duration-300 mt-0 md:mt-8 bg-white/40 shadow-sm border border-blue-100">
+                    <div class="text-yellow-400 text-xl mb-6 tracking-widest">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-700 italic font-medium leading-relaxed mb-8">"Fasilitasnya super lengkap dan bersih. Yang paling saya suka adalah pelayanan staff-nya yang super ramah dan sangat membantu."</p>
+                    <div class="flex items-center gap-4 border-t border-gray-200/50 pt-6">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dina Mariana" class="w-14 h-14 rounded-full object-cover shadow-md border-2 border-white">
+                        <div>
+                            <p class="font-extrabold text-gray-900 text-lg">Dina Mariana</p>
+                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-0.5">Solo Traveler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-[2.5rem] relative hover:-translate-y-2 transition-transform duration-300 bg-white/40 shadow-sm">
+                    <div class="text-yellow-400 text-xl mb-6 tracking-widest">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-700 italic font-medium leading-relaxed mb-8">"Lokasinya sangat strategis, dekat dengan tempat wisata utama di Dieng. Kamarnya hangat, cocok untuk cuaca Dieng yang dingin. Recommended!"</p>
+                    <div class="flex items-center gap-4 border-t border-gray-200/50 pt-6">
+                        <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Budi Setiawan" class="w-14 h-14 rounded-full object-cover shadow-md border-2 border-white">
+                        <div>
+                            <p class="font-extrabold text-gray-900 text-lg">Budi Setiawan</p>
+                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-0.5">Tamu Pasangan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 

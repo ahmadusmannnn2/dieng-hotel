@@ -11,16 +11,22 @@ class HomeController extends Controller
 {
     public function index(Request $request) 
     {
-        $unggulan = Room::with('category')->latest()->take(3)->get();
+        $unggulan = Room::with(['category', 'images'])->latest()->take(3)->get();
         $capacity = $request->capacity;
 
         $categories = Category::with(['rooms' => function($query) use ($capacity) {
+            $query->with('images'); 
             if ($capacity == '1-2') { $query->whereBetween('capacity', [1, 2]); } 
             elseif ($capacity == '3-4') { $query->whereBetween('capacity', [3, 4]); } 
             elseif ($capacity == '5+') { $query->where('capacity', '>=', 5); }
         }])->get();
 
-        return view('welcome', compact('unggulan', 'categories'));
+        // 👇 TAMBAHKAN 2 BARIS INI UNTUK MENGAMBIL DATA 👇
+        $destinations = \App\Models\Destination::latest()->get();
+        $galleries = \App\Models\GalleryImage::latest()->get();
+
+        // Pastikan variabelnya dikirim lewat compact
+        return view('welcome', compact('unggulan', 'categories', 'destinations', 'galleries'));
     }
 
     public function kategori()

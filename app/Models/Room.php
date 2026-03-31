@@ -9,20 +9,18 @@ class Room extends Model
 {
     use HasFactory;
 
-    // Mengizinkan kolom ini diisi data (sangat penting untuk Admin nanti)
-    protected $fillable = [
-        'category_id', 
-        'name', 
-        'capacity', 
-        'price', 
-        'facilities', 
-        'image'
-    ];
+    // Mengizinkan semua kolom diisi
+    protected $guarded = [];
 
-    // INILAH KABEL PENGHUBUNGNYA
-    // Memberitahu Laravel bahwa Kamar ini punya satu Kategori
+    // Relasi ke tabel categories (Satu kamar punya satu kategori)
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    // Relasi ke tabel room_images (Satu kamar punya banyak foto galeri)
+    public function images()
+    {
+        return $this->hasMany(RoomImage::class);
     }
 }

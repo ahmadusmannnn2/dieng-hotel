@@ -6,7 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\AdminBookingController;
-use App\Http\Controllers\SettingController; // <-- Ini panggilan untuk Pengaturan (Baru)
+use App\Http\Controllers\SettingController; 
 use App\Http\Controllers\PengelolaController;
 
 // --- ALUR PUBLIK (TAMU) ---
@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/edit-kamar/{id}', [AdminController::class, 'update']);
     Route::get('/admin/detail-kamar/{id}', [AdminController::class, 'show']);
     Route::delete('/admin/hapus-kamar/{id}', [AdminController::class, 'destroy']);
+    Route::delete('/admin/hapus-foto-kamar/{id}', [AdminController::class, 'destroyRoomImage']);
 
     // Fitur Kategori
     Route::get('/admin/kategori', [CategoryController::class, 'index']);
@@ -48,14 +49,23 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/pesanan/{id}', [AdminBookingController::class, 'updateStatus']);
     Route::delete('/admin/pesanan/{id}', [AdminBookingController::class, 'destroy']);
 
-    // Fitur Pengaturan Web (BARU DITAMBAHKAN DI SINI)
+    // --- FITUR PENGATURAN WEB ---
     Route::get('/admin/pengaturan', [SettingController::class, 'index']);
     Route::put('/admin/pengaturan', [SettingController::class, 'update']);
 
-    // Di dalam group prefix('admin')->middleware('auth')...
-    Route::delete('/pengaturan/hero-image/{id}', [App\Http\Controllers\SettingController::class, 'destroyHeroImage']);
+    // Rute Gambar Slideshow Hero (Sudah ditambahkan /admin agar tidak 404)
+    Route::delete('/admin/pengaturan/hero-image/{id}', [SettingController::class, 'destroyHeroImage']);
 
-    // Rute Manajemen Admin/Pengelola
+    // Rute Destinasi Wisata
+    Route::post('/admin/pengaturan/destinasi', [SettingController::class, 'storeDestination']);
+    Route::put('/admin/pengaturan/destinasi/{id}', [SettingController::class, 'updateDestination']);
+    Route::delete('/admin/pengaturan/destinasi/{id}', [SettingController::class, 'destroyDestination']);
+
+    // Rute Galeri Momen Hotel
+    Route::post('/admin/pengaturan/galeri', [SettingController::class, 'storeGallery']);
+    Route::delete('/admin/pengaturan/galeri/{id}', [SettingController::class, 'destroyGallery']);
+
+    // --- RUTE MANAJEMEN PENGELOLA ---
     Route::get('/admin/pengelola', [PengelolaController::class, 'index']);
     Route::post('/admin/pengelola', [PengelolaController::class, 'store']);
     Route::put('/admin/pengelola/{id}/password', [PengelolaController::class, 'updatePassword']);
