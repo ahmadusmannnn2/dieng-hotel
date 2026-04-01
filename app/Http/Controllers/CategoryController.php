@@ -4,12 +4,12 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Support\Facades\Storage;
 
 class CategoryController extends Controller
 {
     public function index()
     {
-        // Mengambil semua kategori beserta jumlah kamar di dalamnya
         $categories = Category::withCount('rooms')->latest()->get();
         return view('admin.kategori.index', compact('categories'));
     }
@@ -23,10 +23,18 @@ class CategoryController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'description' => 'nullable'
+            'description' => 'nullable',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048'
         ]);
 
-        Category::create($request->all());
+        $data = $request->all();
+
+        // Proses Simpan Gambar Kategori
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('categories', 'public');
+        }
+
+        Category::create($data);
         return redirect('/admin/kategori')->with('success', 'Kategori tipe kamar baru berhasil ditambahkan!');
     }
 
@@ -42,18 +50,33 @@ class CategoryController extends Controller
         
         $request->validate([
             'name' => 'required',
-            'description' => 'nullable'
+            'description' => 'nullable',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048'
         ]);
 
-        $category->update($request->all());
-        return redirect('/admin/kategori')->with('success', 'Nama kategori berhasil diperbarui!');
+        $data = $request->all();
+
+        // Proses Update Gambar (Hapus yang lama jika ada yang baru)
+        if ($request->hasFile('image')) {
+            if ($category->image && Storage::disk('public')->exists($category->image)) {
+                Storage::disk('public')->delete($category->image);
+            }
+            $data['image'] = $request->file('image')->store('categories', 'public');
+        }
+
+        $category->update($data);
+        return redirect('/admin/kategori')->with('success', 'Kategori berhasil diperbarui!');
     }
 
     public function destroy($id)
     {
         $category = Category::findOrFail($id);
-        // Catatan: Karena di database kita pakai onDelete('cascade'), 
-        // menghapus kategori otomatis menghapus kamar di dalamnya.
+        
+        // Hapus file gambar fisiknya
+        if ($category->image && Storage::disk('public')->exists($category->image)) {
+            Storage::disk('public')->delete($category->image);
+        }
+
         $category->delete();
         
         return redirect('/admin/kategori')->with('success', 'Kategori dan seluruh kamarnya berhasil dihapus!');

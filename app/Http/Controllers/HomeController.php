@@ -76,4 +76,26 @@ class HomeController extends Controller
         $booking = Booking::with('room.category')->findOrFail($id);
         return view('publik.konfirmasi', compact('booking'));
     }
+
+    public function semuaKamar(Request $request)
+    {
+        // Tangkap input pencarian dari form
+        $search = $request->input('search');
+
+        // PERBAIKAN 1: Panggil model Setting (sesuai nama file modelmu)
+        $global_setting = \App\Models\Setting::first(); 
+
+        // PERBAIKAN 2: Gunakan Room:: (karena sudah di-use di atas)
+        $rooms = Room::with('category') 
+            ->when($search, function ($query, $search) {
+                return $query->where('name', 'like', "%{$search}%")
+                             ->orWhere('capacity', 'like', "%{$search}%")
+                             ->orWhereHas('category', function($q) use ($search) {
+                                 $q->where('name', 'like', "%{$search}%");
+                             });
+            })
+            ->paginate(12);
+
+        return view('kamar.index', compact('rooms', 'global_setting', 'search'));
+    }
 }

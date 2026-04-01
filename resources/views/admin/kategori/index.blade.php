@@ -16,93 +16,20 @@
     @vite('resources/css/app.css')
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            color: #1d1d1f;
-            overflow: hidden;
-        }
-
-        .bg-mesh {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background-color: #f5f5f7;
-        }
-
-        .orb-1 {
-            position: absolute;
-            top: -10%;
-            left: -10%;
-            width: 50vw;
-            height: 50vw;
-            background: rgba(59, 130, 246, 0.4);
-            border-radius: 50%;
-            filter: blur(100px);
-            animation: float 10s ease-in-out infinite alternate;
-        }
-
-        .orb-2 {
-            position: absolute;
-            bottom: -10%;
-            right: -10%;
-            width: 40vw;
-            height: 40vw;
-            background: rgba(168, 85, 247, 0.3);
-            border-radius: 50%;
-            filter: blur(120px);
-            animation: float 12s ease-in-out infinite alternate-reverse;
-        }
-
-        .orb-3 {
-            position: absolute;
-            top: 30%;
-            left: 40%;
-            width: 30vw;
-            height: 30vw;
-            background: rgba(249, 115, 22, 0.25);
-            border-radius: 50%;
-            filter: blur(90px);
-            animation: float 14s ease-in-out infinite alternate;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            100% {
-                transform: translate(30px, 50px) scale(1.1);
-            }
-        }
-
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(40px);
-            -webkit-backdrop-filter: blur(40px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-        }
-
-        .fade-in-up {
-            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .sidebar-transition {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+        body { font-family: 'Inter', sans-serif; color: #1d1d1f; overflow: hidden; }
+        .bg-mesh { position: fixed; inset: 0; z-index: -1; background-color: #f5f5f7; }
+        .orb-1 { position: absolute; top: -10%; left: -10%; width: 50vw; height: 50vw; background: rgba(59, 130, 246, 0.4); border-radius: 50%; filter: blur(100px); animation: float 10s ease-in-out infinite alternate; }
+        .orb-2 { position: absolute; bottom: -10%; right: -10%; width: 40vw; height: 40vw; background: rgba(168, 85, 247, 0.3); border-radius: 50%; filter: blur(120px); animation: float 12s ease-in-out infinite alternate-reverse; }
+        .orb-3 { position: absolute; top: 30%; left: 40%; width: 30vw; height: 30vw; background: rgba(249, 115, 22, 0.25); border-radius: 50%; filter: blur(90px); animation: float 14s ease-in-out infinite alternate; }
+        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(30px, 50px) scale(1.1); } }
+        .glass-panel { background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
+        .fade-in-up { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .sidebar-transition { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.2); }
     </style>
 </head>
 
@@ -175,8 +102,7 @@
                     </svg>
                 </button>
                 <div>
-                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900 drop-shadow-sm">Tipe
-                        Kategori</h1>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900 drop-shadow-sm">Tipe Kategori</h1>
                     <p class="text-xs md:text-sm text-gray-600 mt-1 font-medium">Kelola klasifikasi kamar Anda</p>
                 </div>
             </div>
@@ -201,57 +127,50 @@
             <div
                 class="bg-orange-500/10 backdrop-blur-md border border-orange-500/30 text-orange-800 px-6 py-4 rounded-2xl mb-8 shadow-sm fade-in-up">
                 <strong class="font-bold text-sm block mb-1">Peringatan Sistem:</strong>
-                <span class="text-xs font-medium">Menghapus sebuah Kategori akan otomatis menghapus semua kamar yang
-                    berada di dalam kategori tersebut secara permanen.</span>
+                <span class="text-xs font-medium">Menghapus sebuah Kategori akan otomatis menghapus semua kamar yang berada di dalam kategori tersebut secara permanen.</span>
             </div>
 
-            <div
-                class="bg-rgba(255, 255, 255, 0.6) backdrop-blur-md border border-white/90 rounded-[2rem] overflow-hidden shadow-sm fade-in-up">
+            <div class="bg-rgba(255, 255, 255, 0.6) backdrop-blur-md border border-white/90 rounded-[2rem] overflow-hidden shadow-sm fade-in-up">
                 <div class="overflow-x-auto">
                     <table class="min-w-full text-left text-sm whitespace-nowrap">
                         <thead class="bg-white/40 border-b border-white/50">
                             <tr>
-                                <th class="px-8 py-5 font-bold text-xs text-gray-500 uppercase tracking-widest">Nama
-                                    Tipe Kategori</th>
-                                <th class="px-8 py-5 font-bold text-xs text-gray-500 uppercase tracking-widest">
-                                    Deskripsi</th>
-                                <th
-                                    class="px-8 py-5 font-bold text-xs text-gray-500 uppercase tracking-widest text-center">
-                                    Jumlah Kamar</th>
-                                <th
-                                    class="px-8 py-5 font-bold text-xs text-gray-500 uppercase tracking-widest text-right">
-                                    Tindakan</th>
+                                <th class="px-8 py-5 font-bold text-xs text-gray-500 uppercase tracking-widest">Detail Kategori</th>
+                                <th class="px-8 py-5 font-bold text-xs text-gray-500 uppercase tracking-widest text-center">Jumlah Kamar</th>
+                                <th class="px-8 py-5 font-bold text-xs text-gray-500 uppercase tracking-widest text-right">Tindakan</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-white/40">
                             @foreach($categories as $category)
                                 <tr class="hover:bg-white/50 transition duration-200 group">
-                                    <td class="px-8 py-6">
-                                        <p class="font-extrabold text-gray-900 text-base drop-shadow-sm">
-                                            {{ $category->name }}
-                                        </p>
+                                    <td class="px-8 py-6 flex items-center gap-5">
+                                        <div class="w-20 h-16 rounded-xl overflow-hidden bg-gray-100 shrink-0 shadow-sm border border-white">
+                                            @if($category->image)
+                                                <img src="{{ asset('storage/' . $category->image) }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                            @else
+                                                <div class="w-full h-full flex items-center justify-center text-[10px] text-gray-400 font-bold bg-white/50">Kosong</div>
+                                            @endif
+                                        </div>
+                                        <div>
+                                            <p class="font-extrabold text-gray-900 text-lg drop-shadow-sm mb-1">{{ $category->name }}</p>
+                                            <p class="text-gray-600 font-medium text-xs truncate max-w-[250px] md:max-w-xs">{{ $category->description ?? 'Tidak ada deskripsi' }}</p>
+                                        </div>
                                     </td>
-                                    <td class="px-8 py-6">
-                                        <p class="text-gray-600 font-medium text-xs truncate max-w-[200px]">
-                                            {{ $category->description ?? 'Tidak ada deskripsi' }}
-                                        </p>
-                                    </td>
+                                    
                                     <td class="px-8 py-6 text-center">
-                                        <span
-                                            class="bg-blue-500/10 border border-blue-500/20 text-blue-700 px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">
+                                        <span class="bg-blue-500/10 border border-blue-500/20 text-blue-700 px-4 py-1.5 rounded-full text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m3-4h1m-1 4h1m-5 8h5"></path></svg>
                                             {{ $category->rooms_count }} Ruangan
                                         </span>
                                     </td>
+                                    
                                     <td class="px-8 py-6 text-right space-x-2">
                                         <a href="/admin/edit-kategori/{{ $category->id }}"
                                             class="bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500 hover:text-white text-blue-700 px-5 py-2.5 rounded-full text-xs font-bold transition shadow-sm inline-block">Edit</a>
 
-                                        <form action="/admin/hapus-kategori/{{ $category->id }}" method="POST"
-                                            class="inline-block"
-                                            onsubmit="return confirm('SANGAT PENTING: Menghapus kategori {{ $category->name }} juga akan menghapus {{ $category->rooms_count }} kamar di dalamnya! Yakin?');">
+                                        <form action="/admin/hapus-kategori/{{ $category->id }}" method="POST" class="inline-block" onsubmit="return confirm('SANGAT PENTING: Menghapus kategori {{ $category->name }} juga akan menghapus {{ $category->rooms_count }} kamar di dalamnya! Yakin?');">
                                             @csrf @method('DELETE')
-                                            <button type="submit"
-                                                class="bg-red-500/10 border border-red-500/20 hover:bg-red-500 hover:text-white text-red-600 px-5 py-2.5 rounded-full text-xs font-bold transition shadow-sm">Hapus</button>
+                                            <button type="submit" class="bg-red-500/10 border border-red-500/20 hover:bg-red-500 hover:text-white text-red-600 px-5 py-2.5 rounded-full text-xs font-bold transition shadow-sm">Hapus</button>
                                         </form>
                                     </td>
                                 </tr>
@@ -259,8 +178,7 @@
                         </tbody>
                     </table>
                     @if(count($categories) == 0)
-                        <div class="text-center py-16 text-gray-500 font-bold text-sm bg-white/30">Belum ada data kategori.
-                        </div>
+                        <div class="text-center py-16 text-gray-500 font-bold text-sm bg-white/30">Belum ada data kategori.</div>
                     @endif
                 </div>
             </div>

@@ -29,7 +29,7 @@
             <a href="/admin/kategori" class="text-sm font-bold text-gray-700 hover:text-black bg-white/60 border border-white hover:bg-white px-5 py-2.5 rounded-full shadow-sm transition">Batal</a>
         </div>
 
-        <form action="/admin/tambah-kategori" method="POST" class="space-y-8">
+        <form action="/admin/tambah-kategori" method="POST" enctype="multipart/form-data" class="space-y-8">
             @csrf
 
             <div>
@@ -38,8 +38,15 @@
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-gray-600 uppercase tracking-widest mb-3">Deskripsi (Opsional)</label>
+                <label class="block text-xs font-bold text-gray-600 uppercase tracking-widest mb-3">Deskripsi Singkat</label>
                 <textarea name="description" rows="3" placeholder="Deskripsi singkat tentang tipe kategori ini..." class="input-apple w-full rounded-[1.5rem] p-4 text-gray-900 font-bold shadow-sm"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase tracking-widest mb-3">Foto Banner Kategori (Opsional)</label>
+                <div class="relative group">
+                    <input type="file" name="image" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-3 file:px-6 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer bg-white/50 border border-white/80 backdrop-blur-md rounded-full shadow-sm">
+                </div>
             </div>
 
             <div class="pt-6">

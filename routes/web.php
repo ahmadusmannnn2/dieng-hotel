@@ -13,6 +13,10 @@ use App\Http\Controllers\PengelolaController;
 Route::get('/', [HomeController::class, 'index']);
 Route::get('/kategori', [HomeController::class, 'kategori']);
 Route::get('/kategori/{id}', [HomeController::class, 'kategoriDetail']);
+
+// Tambahkan rute ini di SINI (sebelum rute /kamar/{id})
+Route::get('/kamar', [HomeController::class, 'semuaKamar'])->name('kamar.index');
+
 Route::get('/kamar/{id}', [HomeController::class, 'room']);
 Route::get('/pesan/{room_id}', [HomeController::class, 'formPesan']);
 Route::post('/pesan', [HomeController::class, 'simpanPesanan']);

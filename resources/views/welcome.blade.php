@@ -53,7 +53,7 @@
                     <span class="hidden md:block group-hover:text-blue-600 transition-colors">Kategori</span>
                 </a>
 
-                <a href="/#kamar" class="hover:text-black transition-colors flex items-center gap-2 group" title="Daftar Kamar">
+                <a href="/kamar" class="hover:text-black transition-colors flex items-center gap-2 group" title="Daftar Kamar">
                     <svg class="w-6 h-6 md:w-5 md:h-5 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 11h18M3 15h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2z"></path></svg>
                     <span class="hidden md:block group-hover:text-blue-600 transition-colors">Kamar</span>
                 </a>
@@ -99,49 +99,52 @@
                 </div>
 
                 <div class="lg:col-span-6 relative hidden md:block fade-in-up delay-100" 
-                     x-data="{ 
-                        active: 0, 
-                        images: [
-                            @if(isset($global_setting) && $global_setting->heroImages && $global_setting->heroImages->count() > 0)
-                                @foreach($global_setting->heroImages as $img) '{{ asset('storage/' . $img->image_path) }}', @endforeach
-                            @else
-                                'https://images.unsplash.com/photo-1582719478250-c89404bb8a0e?q=80&w=1000&auto=format&fit=crop',
-                                'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1000&auto=format&fit=crop'
-                            @endif
-                        ],
-                        timer: null
-                     }"
-                     x-init="timer = setInterval(() => { active = (active + 1) % images.length }, 4000)"
-                     @mouseenter="clearInterval(timer)" 
-                     @mouseleave="timer = setInterval(() => { active = (active + 1) % images.length }, 4000)">
-                    
-                    <div class="relative w-full h-[500px] xl:h-[600px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white/60 bg-gray-100">
-                        <template x-for="(img, index) in images" :key="index">
-                            <img :src="img" alt="Visual Penginapan" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms]"
-                                 x-show="active === index"
-                                 x-transition:enter="transition opacity-0 duration-1000"
-                                 x-transition:enter-end="opacity-100"
-                                 x-transition:leave="transition opacity-100 duration-1000"
-                                 x-transition:leave-end="opacity-0">
-                        </template>
+     x-data="{ 
+         active: 0, 
+         images: [
+             @if(isset($global_setting) && $global_setting->heroImages && $global_setting->heroImages->count() > 0)
+                 @foreach($global_setting->heroImages as $img) '{{ asset('storage/' . $img->image_path) }}', @endforeach
+             @else
+                 'https://images.unsplash.com/photo-1582719478250-c89404bb8a0e?q=80&w=1000&auto=format&fit=crop',
+                 'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1000&auto=format&fit=crop'
+             @endif
+         ],
+         timer: null
+     }"
+     x-init="timer = setInterval(() => { active = (active + 1) % images.length }, 4000)"
+     @mouseenter="clearInterval(timer)" 
+     @mouseleave="timer = setInterval(() => { active = (active + 1) % images.length }, 4000)">
+    
+    <div class="relative group w-full h-[500px] xl:h-[600px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white/60 bg-gray-100">
+        <template x-for="(img, index) in images" :key="index">
+            <img :src="img" alt="Visual Penginapan" 
+                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] ease-in-out group-hover:scale-110"
+                 x-show="active === index"
+                 x-transition:enter="transition-opacity ease-out duration-1000"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition-opacity ease-in duration-1000"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0">
+        </template>
 
-                        <div class="absolute top-8 right-8 bg-white/80 backdrop-blur-md px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 z-10">
-                            <span class="text-yellow-500 text-2xl">⭐</span>
-                            <div>
-                                <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Rating Tamu</p>
-                                <p class="text-sm font-extrabold text-gray-900">5.0 Luar Biasa</p>
-                            </div>
-                        </div>
+        <div class="absolute top-8 right-8 bg-white/80 backdrop-blur-md px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 z-10">
+            <span class="text-yellow-500 text-2xl">⭐</span>
+            <div>
+                <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Rating Tamu</p>
+                <p class="text-sm font-extrabold text-gray-900">5.0 Luar Biasa</p>
+            </div>
+        </div>
 
-                        <div class="absolute bottom-10 left-[-20px] bg-white/90 backdrop-blur-xl px-6 py-4 rounded-[2rem] shadow-xl flex items-center gap-4 border border-white z-10">
-                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl">🍃</div>
-                            <div>
-                                <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Suasana Alam</p>
-                                <p class="text-lg font-extrabold text-gray-900 tracking-tight">Asri & Tenang</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="absolute bottom-10 left-[-20px] bg-white/90 backdrop-blur-xl px-6 py-4 rounded-[2rem] shadow-xl flex items-center gap-4 border border-white z-10">
+            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl">🍃</div>
+            <div>
+                <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Suasana Alam</p>
+                <p class="text-lg font-extrabold text-gray-900 tracking-tight">Asri & Tenang</p>
+            </div>
+        </div>
+    </div>
+</div>
 
             </div>
         </div>

@@ -12,7 +12,8 @@ class Category extends Model
     // Mengizinkan kolom ini diisi data (penting untuk Admin nanti)
     protected $fillable = [
         'name', 
-        'description'
+        'description',
+        'image' // <-- TAMBAHAN BARU
     ];
 
     // INILAH KABEL PENGHUBUNGNYA
