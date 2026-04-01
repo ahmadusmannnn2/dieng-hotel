@@ -14,6 +14,10 @@
         .glass-panel { background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(40px); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
         .fade-in-up { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Menyembunyikan Scrollbar tapi tetap bisa di-scroll */
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="antialiased p-4 md:p-8 flex items-center justify-center min-h-screen">
@@ -42,11 +46,17 @@
                 @endif
             </div>
 
-            @if($room->image)
-            <div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-                <img src="{{ asset('storage/' . $room->image) }}" onclick="changeImage(this.src)" class="w-20 h-20 rounded-[1rem] object-cover border-2 border-blue-500 shadow-sm cursor-pointer hover:opacity-80 transition">
+            <div class="flex gap-3 overflow-x-auto pb-2 pt-1 scrollbar-hide">
+                @if($room->image)
+                    <img src="{{ asset('storage/' . $room->image) }}" onclick="changeImage(this.src)" class="w-20 h-20 shrink-0 rounded-[1rem] object-cover border-[3px] border-white hover:border-blue-400 shadow-sm cursor-pointer hover:opacity-80 transition">
+                @endif
+
+                @if($room->images && $room->images->count() > 0)
+                    @foreach($room->images as $img)
+                        <img src="{{ asset('storage/' . $img->image_path) }}" onclick="changeImage(this.src)" class="w-20 h-20 shrink-0 rounded-[1rem] object-cover border-[3px] border-white hover:border-blue-400 shadow-sm cursor-pointer hover:opacity-80 transition">
+                    @endforeach
+                @endif
             </div>
-            @endif
         </div>
 
         <div class="lg:w-1/2 bg-white/60 backdrop-blur-xl p-8 md:p-12 border-l border-white/50 flex flex-col">
@@ -100,9 +110,15 @@
                 </div>
             </div>
 
-            <a href="/pesan/{{ $room->id }}" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg py-5 rounded-full shadow-lg shadow-blue-500/30 transition-transform transform hover:scale-[1.02] active:scale-95 mt-auto">
-                Mulai Reservasi Kamar
-            </a>
+            @if(isset($room->status) && $room->status == 'Penuh')
+                <button disabled class="block w-full text-center bg-gray-400 text-white font-extrabold text-lg py-5 rounded-full shadow-inner cursor-not-allowed mt-auto border-2 border-gray-300">
+                    Kamar Sedang Penuh (Sold Out)
+                </button>
+            @else
+                <a href="/pesan/{{ $room->id }}" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg py-5 rounded-full shadow-lg shadow-blue-500/30 transition-transform transform hover:scale-[1.02] active:scale-95 mt-auto">
+                    Mulai Reservasi Kamar
+                </a>
+            @endif
         </div>
     </div>
 

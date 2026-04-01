@@ -65,6 +65,14 @@
                 </div>
             </div>
 
+            <div class="mb-4">
+    <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Status Ketersediaan Kamar</label>
+    <select name="status" required class="w-full rounded-xl p-3 font-semibold text-sm border border-gray-300 outline-none bg-white focus:ring-2 focus:ring-blue-400">
+        <option value="Tersedia" {{ (isset($room) && $room->status == 'Tersedia') ? 'selected' : '' }}>Tersedia (Bisa Dipesan)</option>
+        <option value="Penuh" {{ (isset($room) && $room->status == 'Penuh') ? 'selected' : '' }}>Penuh (Sold Out)</option>
+    </select>
+</div>
+
             <div>
                 <label class="block text-xs font-bold text-gray-600 uppercase tracking-widest mb-3">Fasilitas Lengkap</label>
                 <textarea name="facilities" required rows="3" placeholder="Kasur King Size, Smart TV, Wi-Fi..." class="input-apple w-full rounded-[1.5rem] p-4 text-gray-900 font-bold shadow-sm"></textarea>

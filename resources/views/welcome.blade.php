@@ -24,37 +24,46 @@
         .fade-in-up { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
         .text-gradient { background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
+
 <body class="antialiased selection:bg-blue-200 selection:text-blue-900">
 
     <div class="bg-mesh"><div class="orb-1"></div><div class="orb-2"></div></div>
 
-    <div class="fixed top-6 left-0 w-full z-50 flex justify-center px-4">
-        <nav class="glass-nav shadow-lg rounded-full px-8 py-3 w-full max-w-6xl flex justify-between items-center transition-transform hover:scale-[1.01]">
-            <a href="/" class="flex items-center gap-3">
+    <div class="fixed top-4 md:top-6 left-0 w-full z-50 flex justify-center px-4">
+        <nav class="glass-nav shadow-lg rounded-full px-5 md:px-8 py-3 w-full max-w-6xl flex justify-between items-center transition-transform hover:scale-[1.01]">
+            
+            <a href="/" class="flex items-center gap-3 shrink-0">
                 @if(!empty($global_setting->logo))
                     <img src="{{ asset('storage/' . $global_setting->logo) }}" alt="Logo" class="h-8 md:h-10 object-contain">
                 @endif
-                <span class="text-xl font-extrabold tracking-tight text-gray-900 drop-shadow-sm">{{ !empty($global_setting->hotel_name) ? $global_setting->hotel_name : 'Dieng Hotel' }}</span>
+                <span class="text-xl font-extrabold tracking-tight text-gray-900 drop-shadow-sm hidden lg:block">{{ !empty($global_setting->hotel_name) ? $global_setting->hotel_name : 'Dieng Hotel' }}</span>
             </a>
             
-            <div class="hidden md:flex space-x-8 font-bold text-sm text-gray-600 items-center">
-                <a href="#beranda" class="hover:text-black transition-colors">Beranda</a>
-                <a href="#profil" class="hover:text-black transition-colors">Tentang Kami</a>
-                <a href="#fasilitas" class="hover:text-black transition-colors">Fasilitas</a>
-                <div class="relative group cursor-pointer py-2">
-                    <span class="hover:text-black transition-colors flex items-center gap-1">Kategori Kamar <svg class="w-4 h-4 transform group-hover:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></span>
-                    <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white/90 backdrop-blur-xl border border-white rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 overflow-hidden flex flex-col p-2">
-                        @foreach($categories as $cat)
-                            <a href="/kategori/{{ $cat->id }}" class="px-4 py-3 text-sm font-bold text-gray-700 hover:bg-black hover:text-white rounded-xl transition-colors">{{ $cat->name }}</a>
-                        @endforeach
-                    </div>
-                </div>
+            <div class="flex space-x-6 md:space-x-8 font-bold text-sm text-gray-600 items-center justify-center flex-1 lg:flex-none">
+                
+                <a href="/" class="hover:text-black transition-colors flex items-center gap-2 group" title="Beranda">
+                    <svg class="w-6 h-6 md:w-5 md:h-5 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span class="hidden md:block group-hover:text-blue-600 transition-colors">Beranda</span>
+                </a>
+                
+                <a href="/kategori" class="hover:text-black transition-colors flex items-center gap-2 group" title="Kategori Kamar">
+                    <svg class="w-6 h-6 md:w-5 md:h-5 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span class="hidden md:block group-hover:text-blue-600 transition-colors">Kategori</span>
+                </a>
+
+                <a href="/#kamar" class="hover:text-black transition-colors flex items-center gap-2 group" title="Daftar Kamar">
+                    <svg class="w-6 h-6 md:w-5 md:h-5 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 11h18M3 15h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2z"></path></svg>
+                    <span class="hidden md:block group-hover:text-blue-600 transition-colors">Kamar</span>
+                </a>
+
             </div>
-            <a href="#kamar" class="bg-black/90 backdrop-blur-md text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-black transition transform hover:scale-105 shadow-lg">Pesan Sekarang</a>
+
+            <a href="/#kamar" class="bg-black/90 backdrop-blur-md text-white px-4 md:px-6 py-2.5 rounded-full text-sm font-bold hover:bg-black transition transform hover:scale-105 shadow-lg shrink-0 flex items-center gap-2">
+                <svg class="w-5 h-5 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                <span class="hidden md:block">Pesan</span>
+            </a>
         </nav>
     </div>
 
@@ -108,14 +117,12 @@
                     
                     <div class="relative w-full h-[500px] xl:h-[600px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white/60 bg-gray-100">
                         <template x-for="(img, index) in images" :key="index">
-                            <img :src="img" alt="Visual Penginapan" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] hover:scale-105"
+                            <img :src="img" alt="Visual Penginapan" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms]"
                                  x-show="active === index"
-                                 x-transition:enter="transition ease-in-out duration-1000"
-                                 x-transition:enter-start="opacity-0 scale-105"
-                                 x-transition:enter-end="opacity-100 scale-100"
-                                 x-transition:leave="transition ease-in-out duration-1000"
-                                 x-transition:leave-start="opacity-100 scale-100"
-                                 x-transition:leave-end="opacity-0 scale-95">
+                                 x-transition:enter="transition opacity-0 duration-1000"
+                                 x-transition:enter-end="opacity-100"
+                                 x-transition:leave="transition opacity-100 duration-1000"
+                                 x-transition:leave-end="opacity-0">
                         </template>
 
                         <div class="absolute top-8 right-8 bg-white/80 backdrop-blur-md px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 z-10">
@@ -134,7 +141,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="absolute -z-10 -bottom-8 -right-8 w-40 h-40 bg-[radial-gradient(#3b82f6_3px,transparent_3px)] [background-size:20px_20px] opacity-20"></div>
                 </div>
 
             </div>
@@ -198,32 +204,40 @@
                         <h2 class="text-3xl font-extrabold tracking-tight text-gray-900 mb-8 border-b border-gray-300/50 pb-4">{{ $category->name }}</h2>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             @foreach($category->rooms as $room)
-                            <div class="group glass-card rounded-[2.5rem] p-4 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/kamar/{{ $room->id }}'">
+                            
+                            <div class="group glass-card rounded-[2.5rem] p-4 transition-all duration-500 {{ isset($room->status) && $room->status == 'Penuh' ? 'opacity-75 cursor-not-allowed grayscale-[30%]' : 'hover:shadow-2xl hover:-translate-y-2 cursor-pointer' }}" 
+                                 onclick="{{ isset($room->status) && $room->status == 'Penuh' ? '' : 'window.location.href=\'/kamar/'.$room->id.'\'' }}">
+                                
                                 <div class="relative h-64 rounded-[2rem] overflow-hidden mb-6 bg-white/40 shadow-inner border border-white/50">
-                                    @if($room->image) <img src="{{ asset('storage/' . $room->image) }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"> @endif
+                                    @if(isset($room->status) && $room->status == 'Penuh')
+                                        <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] z-20 flex items-center justify-center">
+                                            <span class="bg-red-600 text-white font-black px-6 py-2 rounded-full text-xl tracking-widest shadow-2xl border-2 border-white/50 transform -rotate-12">SOLD OUT</span>
+                                        </div>
+                                    @endif
+
+                                    @if($room->image) 
+                                        <img src="{{ asset('storage/' . $room->image) }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"> 
+                                    @endif
                                 </div>
                                 <div class="px-4 pb-2">
                                     <h3 class="font-extrabold text-2xl tracking-tight text-gray-900 mb-1">{{ $room->name }}</h3>
                                     <p class="text-gray-500 font-medium text-sm mb-4">Maks {{ $room->capacity }} Orang</p>
                                     <div class="flex justify-between items-center pt-4 border-t border-gray-300/50">
                                         <span class="text-gray-900 font-extrabold text-xl tracking-tight">Rp {{ number_format($room->price, 0, ',', '.') }}</span>
-                                        <div class="px-4 py-2 bg-black text-white rounded-full font-bold text-sm transition-transform transform group-hover:scale-105">Lihat Detail</div>
+                                        @if(isset($room->status) && $room->status == 'Penuh')
+                                            <div class="px-4 py-2 bg-gray-400 text-white rounded-full font-bold text-sm">Penuh</div>
+                                        @else
+                                            <div class="px-4 py-2 bg-black text-white rounded-full font-bold text-sm transition-transform transform group-hover:scale-105">Lihat Detail</div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
+
                             @endforeach
                         </div>
                     </div>
                     @endif
                 @endforeach
-
-                @if(!$adaKamar)
-                <div class="text-center py-20 bg-white/40 backdrop-blur-md rounded-[3rem] shadow-sm max-w-3xl mx-auto fade-in-up border border-white">
-                    <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Tidak Ada Kamar</h3>
-                    <p class="text-gray-600 font-medium">Maaf, kami tidak menemukan kamar dengan kapasitas tersebut.</p>
-                </div>
-                @endif
-                
             @else
                 <div class="text-center mb-16 fade-in-up">
                     <h2 class="text-4xl font-extrabold tracking-tight text-gray-900 drop-shadow-sm">Pilihan Unggulan.</h2>
@@ -232,17 +246,34 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
                     @foreach($unggulan as $room)
-                    <div class="group glass-card rounded-[2.5rem] p-4 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer fade-in-up" onclick="window.location.href='/kamar/{{ $room->id }}'">
+                    
+                    <div class="group glass-card rounded-[2.5rem] p-4 transition-all duration-500 {{ isset($room->status) && $room->status == 'Penuh' ? 'opacity-75 cursor-not-allowed grayscale-[30%]' : 'hover:shadow-2xl hover:-translate-y-2 cursor-pointer' }} fade-in-up" 
+                         onclick="{{ isset($room->status) && $room->status == 'Penuh' ? '' : 'window.location.href=\'/kamar/'.$room->id.'\'' }}">
+                        
                         <div class="relative h-64 rounded-[2rem] overflow-hidden mb-6 bg-white/40 shadow-inner border border-white/50">
                             <div class="absolute top-4 left-4 bg-white/80 backdrop-blur-md text-gray-900 text-xs font-bold px-4 py-2 rounded-full z-10 shadow-sm">{{ $room->category->name }}</div>
-                            @if($room->image) <img src="{{ asset('storage/' . $room->image) }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"> @endif
+                            
+                            @if(isset($room->status) && $room->status == 'Penuh')
+                                <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] z-20 flex items-center justify-center">
+                                    <span class="bg-red-600 text-white font-black px-6 py-2 rounded-full text-xl tracking-widest shadow-2xl border-2 border-white/50 transform -rotate-12">SOLD OUT</span>
+                                </div>
+                            @endif
+
+                            @if($room->image) 
+                                <img src="{{ asset('storage/' . $room->image) }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"> 
+                            @endif
                         </div>
                         <div class="px-4 pb-2">
                             <h3 class="font-extrabold text-2xl tracking-tight text-gray-900 mb-1">{{ $room->name }}</h3>
                             <p class="text-gray-500 font-medium text-sm mb-4">Maks {{ $room->capacity }} Orang</p>
                             <div class="flex justify-between items-center pt-4 border-t border-gray-300/50">
                                 <span class="text-gray-900 font-extrabold text-xl tracking-tight">Rp {{ number_format($room->price, 0, ',', '.') }}</span>
-                                <div class="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center transition-transform transform group-hover:translate-x-2">→</div>
+                                
+                                @if(isset($room->status) && $room->status == 'Penuh')
+                                    <div class="px-4 py-2 bg-gray-400 text-white rounded-full font-bold text-sm">Penuh</div>
+                                @else
+                                    <div class="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center transition-transform transform group-hover:translate-x-2">→</div>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -289,7 +320,32 @@
     @endif
 
     @if(isset($galleries) && count($galleries) > 0)
-    <section class="py-20 relative z-20">
+    <section class="py-20 relative z-20"
+             x-data="{ 
+                showLightbox: false, 
+                activeImage: '', 
+                images: [ @foreach($galleries as $gal) '{{ asset('storage/'.$gal->image_path) }}', @endforeach ], 
+                currentIndex: 0,
+                openLightbox(imgSrc, index) {
+                    this.activeImage = imgSrc;
+                    this.currentIndex = index;
+                    this.showLightbox = true;
+                    document.body.style.overflow = 'hidden';
+                },
+                closeLightbox() {
+                    this.showLightbox = false;
+                    document.body.style.overflow = 'auto';
+                },
+                prev() {
+                    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+                    this.activeImage = this.images[this.currentIndex];
+                },
+                next() {
+                    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+                    this.activeImage = this.images[this.currentIndex];
+                }
+             }">
+             
         <div class="container mx-auto px-6 max-w-7xl">
             <div class="text-center mb-12 fade-in-up">
                 <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900">Galeri Momen.</h2>
@@ -297,11 +353,50 @@
             </div>
             
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 fade-in-up">
-                @foreach($galleries as $gal)
-                <div class="rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all group border-[4px] border-white/50 bg-gray-100 relative" style="padding-bottom: 100%;">
+                @foreach($galleries as $index => $gal)
+                <div class="rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all group border-[4px] border-white/50 bg-gray-100 relative cursor-pointer" 
+                     style="padding-bottom: 100%;"
+                     @click="openLightbox('{{ asset('storage/'.$gal->image_path) }}', {{ $index }})">
+                    
                     <img src="{{ asset('storage/'.$gal->image_path) }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <svg class="w-10 h-10 text-white drop-shadow-md" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                    </div>
                 </div>
                 @endforeach
+            </div>
+        </div>
+
+        <div x-show="showLightbox" 
+             x-transition:enter="transition opacity-0 duration-300"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition opacity-100 duration-300"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4 md:p-10"
+             @keydown.escape.window="closeLightbox()"
+             @keydown.right.window="next()"
+             @keydown.left.window="prev()"
+             style="display: none;">
+            
+            <button @click="closeLightbox()" class="absolute top-6 right-6 text-white/70 hover:text-white transition-colors z-[110]">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <button @click.stop="prev()" class="absolute left-4 md:left-10 text-white/50 hover:text-white transition-colors z-[110]">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+
+            <div class="max-w-5xl max-h-full flex items-center justify-center relative" @click.away="closeLightbox()">
+                <img :src="activeImage" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">
+            </div>
+
+            <button @click.stop="next()" class="absolute right-4 md:right-10 text-white/50 hover:text-white transition-colors z-[110]">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 font-bold tracking-widest text-sm z-[110]">
+                <span x-text="currentIndex + 1"></span> / <span x-text="images.length"></span>
             </div>
         </div>
     </section>

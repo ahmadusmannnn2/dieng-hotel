@@ -26,8 +26,11 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // --- ALUR ADMIN (Wajib Login) ---
 Route::middleware('auth')->group(function () {
 
-    // Fitur Kamar
+    // --- DASHBOARD (Beranda Admin) ---
     Route::get('/admin', [AdminController::class, 'index']);
+
+    // --- FITUR KAMAR (Dipisah ke halaman sendiri) ---
+    Route::get('/admin/kamar', [AdminController::class, 'kamar']); // <-- RUTE BARU
     Route::get('/admin/tambah-kamar', [AdminController::class, 'create']);
     Route::post('/admin/tambah-kamar', [AdminController::class, 'store']);
     Route::get('/admin/edit-kamar/{id}', [AdminController::class, 'edit']);
@@ -35,6 +38,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/detail-kamar/{id}', [AdminController::class, 'show']);
     Route::delete('/admin/hapus-kamar/{id}', [AdminController::class, 'destroy']);
     Route::delete('/admin/hapus-foto-kamar/{id}', [AdminController::class, 'destroyRoomImage']);
+    Route::post('/admin/kamar/{id}/upload-foto', [AdminController::class, 'uploadGallery']);
+    Route::delete('/admin/kamar/foto/{id}', [AdminController::class, 'deleteGallery']);
 
     // Fitur Kategori
     Route::get('/admin/kategori', [CategoryController::class, 'index']);
@@ -48,26 +53,24 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/pesanan', [AdminBookingController::class, 'index']);
     Route::put('/admin/pesanan/{id}', [AdminBookingController::class, 'updateStatus']);
     Route::delete('/admin/pesanan/{id}', [AdminBookingController::class, 'destroy']);
-
-    // --- FITUR PENGATURAN WEB ---
+    Route::get('/admin/pesanan/{id}/struk', [AdminBookingController::class, 'cetakStruk']); // <-- RUTE BARU
+    
+    // Fitur Pengaturan Web
     Route::get('/admin/pengaturan', [SettingController::class, 'index']);
     Route::put('/admin/pengaturan', [SettingController::class, 'update']);
-
-    // Rute Gambar Slideshow Hero (Sudah ditambahkan /admin agar tidak 404)
     Route::delete('/admin/pengaturan/hero-image/{id}', [SettingController::class, 'destroyHeroImage']);
-
-    // Rute Destinasi Wisata
     Route::post('/admin/pengaturan/destinasi', [SettingController::class, 'storeDestination']);
     Route::put('/admin/pengaturan/destinasi/{id}', [SettingController::class, 'updateDestination']);
     Route::delete('/admin/pengaturan/destinasi/{id}', [SettingController::class, 'destroyDestination']);
-
-    // Rute Galeri Momen Hotel
     Route::post('/admin/pengaturan/galeri', [SettingController::class, 'storeGallery']);
     Route::delete('/admin/pengaturan/galeri/{id}', [SettingController::class, 'destroyGallery']);
 
-    // --- RUTE MANAJEMEN PENGELOLA ---
+    // Manajemen Pengelola
     Route::get('/admin/pengelola', [PengelolaController::class, 'index']);
     Route::post('/admin/pengelola', [PengelolaController::class, 'store']);
     Route::put('/admin/pengelola/{id}/password', [PengelolaController::class, 'updatePassword']);
     Route::delete('/admin/pengelola/{id}', [PengelolaController::class, 'destroy']);
-});
+
+    Route::get('/admin/cetak-laporan', [AdminController::class, 'cetakLaporan']);
+
+    });
